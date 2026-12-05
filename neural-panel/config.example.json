@@ -1,0 +1,111 @@
+{
+    "server":  {
+                   "host":  "127.0.0.1",
+                   "port":  18790
+               },
+    "mode":  "real",
+    "focus":  {
+                  "mode":  "random",
+                  "preferConnected":  true
+              },
+    "sources":  {
+                    "dsh":  {
+                                "enabled":  true,
+                                "home":  "",
+                                "deep":  false,
+                                "maxSessions":  500
+                            },
+                    "markdown":  {
+                                     "roots":  [
+
+                                               ],
+                                     "extensions":  [
+                                                        ".md",
+                                                        ".mdx",
+                                                        ".markdown"
+                                                    ],
+                                     "maxFiles":  4000
+                                 },
+                    "ingested":  {
+                                     "dir":  "data/ingested"
+                                 }
+                },
+    "graph":  {
+                  "conceptMinCount":  3,
+                  "maxConceptsPerItem":  8,
+                  "itemLinkThreshold":  2,
+                  "itemItemLimit":  260
+              },
+    "classify":  {
+                     "methods":  [
+                                     "模板",
+                                     "prompt",
+                                     "流程",
+                                     "方法",
+                                     "清单",
+                                     "方法论",
+                                     "workflow",
+                                     "template",
+                                     "sop"
+                                 ],
+                     "ideas":  [
+                                   "选题",
+                                   "灵感",
+                                   "idea",
+                                   "待办",
+                                   "想法",
+                                   "点子",
+                                   "脑洞"
+                               ],
+                     "works":  [
+                                   "作品",
+                                   "成品",
+                                   "发布",
+                                   "成稿",
+                                   "交付",
+                                   "published",
+                                   "final"
+                               ],
+                     "drafts":  [
+                                    "草稿",
+                                    "draft",
+                                    "进行中",
+                                    "wip"
+                                ],
+                     "recentDays":  7
+                 },
+    "privacy":  {
+                    "denyNames":  [
+                                      ".credentials",
+                                      ".credentials.yaml",
+                                      ".env",
+                                      "id_rsa",
+                                      "id_ed25519",
+                                      "Cookies",
+                                      "Cookies-journal",
+                                      "Login Data",
+                                      "Login Data For Account",
+                                      ".netrc",
+                                      "auth.json",
+                                      "token.json",
+                                      "secrets.json",
+                                      "session-cookie"
+                                  ],
+                    "denyGlobs":  [
+                                      "**/roaming/**",
+                                      "**/Network/**",
+                                      "**/Local Storage/**",
+                                      "**/Session Storage/**",
+                                      "**/blob_storage/**",
+                                      "**/.credentials*",
+                                      "**/*.key",
+                                      "**/*.pem",
+                                      "**/*.p12",
+                                      "**/.env*",
+                                      "**/updater/**",
+                                      "**/ig5/**",
+                                      "**/plugins/**",
+                                      "**/dsh-runtimes/**"
+                                  ]
+                }
+}

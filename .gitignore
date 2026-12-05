@@ -1,0 +1,18 @@
+# Dependencies & caches
+node_modules/
+.cache/
+*.tsbuildinfo
+
+# Local runtime user data & personal configs
+neural-panel/data/
+neural-panel/config.json
+neural-panel/web-dist/
+neural-panel/tools/
+
+# Backups, logs, OS artifacts
+*.bak-*
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

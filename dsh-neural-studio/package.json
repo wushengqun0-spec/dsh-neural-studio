@@ -1,0 +1,53 @@
+{
+  "name": "dsh-neural-studio",
+  "version": "1.0.0",
+  "description": "神经串接 (Neural Bridge)：DeepSeek Harness 原生 3D 跨会话神经串接与知识图谱插件。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/",
+    "skills/",
+    "web-dist/",
+    "cordis.patch.yml",
+    "install.ps1",
+    "uninstall.ps1",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/engine.js",
+    "test": "node test/plugin.test.mjs"
+  },
+  "dsh": {
+    "id": "dsh-neural-studio",
+    "name": "神经串接",
+    "version": "1.0.0",
+    "permissions": "只读扫描本地会话与Markdown、在插件数据目录写入新笔记、挂载客户端工作台与工具",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.2.0-rc.1 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,38 @@
+{
+  "name": "neural-panel",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "XUAN NEURAL style knowledge-graph sidecar panel for DeepSeek Harness (read-only) + local Markdown.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.ts",
+    "dev": "node server/index.ts",
+    "dev:web": "vite",
+    "build": "vite build",
+    "build:dsh": "vite build --base=/neural-studio/ --outDir=../../dsh-neural-studio/web-dist && node scripts/build-dsh-client.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/smoke.mjs",
+    "index": "node server/cli.ts index",
+    "audit": "node server/cli.ts audit"
+  },
+  "dependencies": {
+    "chokidar": "4.0.3",
+    "fastify": "5.12.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0",
+    "ws": "8.18.3",
+    "zod": "4.1.13"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}
