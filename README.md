@@ -144,9 +144,27 @@ dsh-neural-studio/                  # 仓库根目录
 
 ---
 
-## 安装与部署（Windows 一键安装）
+## 安装与部署
 
-### 方式一：下载后直接安装（推荐）
+### 方式一：交给 AI Agent 安装（推荐）
+
+把下面这段话复制给支持访问本地文件、执行命令的 AI Agent，它就可以按步骤帮你下载和安装。也可以将下载好的插件 ZIP 一起交给它。
+
+```text
+请帮我在 Windows 上安装「神经串接 · Neural Bridge」DeepSeek Harness 插件。
+仓库：https://github.com/wushengqun0-spec/dsh-neural-studio
+发布页：https://github.com/wushengqun0-spec/dsh-neural-studio/releases/latest
+
+1. 先阅读仓库安装说明，确认本机已安装兼容的 DeepSeek Harness 0.2.x，宿主 Node.js 版本不低于 22。
+2. 使用我提供的插件 ZIP，或从发布页下载安装包并解压。定位包含 package.json、index.js、client.js、lib、skills、web-dist 和 install.ps1 的插件运行包目录，无需 npm install 或重新构建前端。
+3. 优先检查 DSH_HOME、%USERPROFILE%\.dsh、%LOCALAPPDATA%\DeepSeekHarness\dsh，确认实际数据目录及 profiles。找不到时再向我询问路径，不要全盘扫描。
+4. 阅读运行包内的 install.ps1，然后执行：
+   powershell -ExecutionPolicy Bypass -File "<插件运行包目录>\install.ps1" -DshRoot "<实际DSH数据目录>"
+   请用实际绝对路径替换占位符，并保留脚本提供的 profile 备份；保留已有会话、凭据和自建笔记。
+5. 检查安装后的插件关键文件、profile 中的依赖注册与目录联接，向我报告安装位置、备份位置和检查结果。完成后提醒我完全退出并重新启动 DeepSeek Harness，在左侧栏打开「神经串接」验证界面。
+```
+
+### 方式二：下载后手动安装
 
 克隆或下载本仓库的 Release 压缩包后，在 PowerShell 中运行安装脚本：
 
