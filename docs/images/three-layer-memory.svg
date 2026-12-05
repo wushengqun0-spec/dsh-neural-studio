@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080e" />
+      <stop offset="55%" stop-color="#0a0e18" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    <radialGradient id="goldAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd08a" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffd08a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mintAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8ef0d8" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#8ef0d8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="violetAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c6b8ff" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#c6b8ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wireMint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c6b8ff" />
+      <stop offset="100%" stop-color="#8ef0d8" />
+    </linearGradient>
+    <linearGradient id="wireGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c6b8ff" />
+      <stop offset="50%" stop-color="#ffd08a" />
+      <stop offset="100%" stop-color="#ffd08a" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="520" rx="18" fill="url(#bgGrad)" stroke="#1e2436" stroke-width="1.5" />
+  <circle cx="290" cy="270" r="210" fill="url(#violetAura)" />
+  <circle cx="670" cy="175" r="190" fill="url(#mintAura)" />
+  <circle cx="960" cy="340" r="210" fill="url(#goldAura)" />
+
+  <!-- Subtle Grid Dots -->
+  <g fill="#ffffff" opacity="0.08">
+    <circle cx="80" cy="95" r="1.2" /><circle cx="240" cy="60" r="1" /><circle cx="520" cy="70" r="1.4" />
+    <circle cx="830" cy="52" r="1.1" /><circle cx="1120" cy="90" r="1.3" /><circle cx="1050" cy="480" r="1.1" />
+    <circle cx="160" cy="465" r="1.2" /><circle cx="480" cy="485" r="1" /><circle cx="770" cy="492" r="1.4" />
+  </g>
+
+  <!-- Header -->
+  <text x="48" y="48" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="22" font-weight="700">
+    三层全量记忆架构 · 彻底告别「只记最后 4 轮」
+  </text>
+  <text x="48" y="74" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13">
+    全量事件流拉取（maxMessages = 2000） + 动态预算均分（48,000 字） + 模型按需工具回翻早期原话
+  </text>
+  <rect x="975" y="28" width="180" height="30" rx="15" fill="#131928" stroke="#ffd08a" stroke-opacity="0.45" />
+  <text x="1065" y="47" text-anchor="middle" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="12" font-weight="600">
+    总预算 48,000 字动态调度
+  </text>
+
+  <!-- Stage 1: Multi-session Full History -->
+  <g transform="translate(48, 130)">
+    <rect width="218" height="285" rx="14" fill="#0e1320" fill-opacity="0.92" stroke="#2c3550" stroke-width="1.2" />
+    <rect x="16" y="16" width="54" height="22" rx="11" fill="#c6b8ff" fill-opacity="0.14" stroke="#c6b8ff" stroke-opacity="0.4" />
+    <text x="43" y="31" text-anchor="middle" fill="#c6b8ff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600">STEP 1</text>
+    <text x="16" y="64" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700">读取完整历史事件</text>
+    <text x="16" y="86" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">不截断近期 4 轮，从第 1 轮读到末尾</text>
+
+    <rect x="16" y="106" width="186" height="44" rx="8" fill="#151b2c" stroke="#2b334b" />
+    <text x="26" y="125" fill="#d8ceff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">Project A · 第 1 ~ N 轮</text>
+    <text x="26" y="142" fill="#8f9bb4" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">早期架构设定 + 完整推导记录</text>
+
+    <rect x="16" y="160" width="186" height="44" rx="8" fill="#151b2c" stroke="#2b334b" />
+    <text x="26" y="179" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">Project B · 第 1 ~ M 轮</text>
+    <text x="26" y="196" fill="#8f9bb4" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">联调报错上下文 + 历史方案对比</text>
+
+    <rect x="16" y="218" width="186" height="48" rx="8" fill="#111625" stroke="#c6b8ff" stroke-opacity="0.28" stroke-dasharray="4 3" />
+    <text x="109" y="239" text-anchor="middle" fill="#c6b8ff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600">index.js · readLiveSessionTurns</text>
+    <text x="109" y="256" text-anchor="middle" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">maxTurns=0 · maxMessages=2000</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M 266 272 C 292 272, 296 272, 316 272" fill="none" stroke="url(#wireGold)" stroke-width="2.2" filter="url(#glow)" />
+  <circle cx="316" cy="272" r="4" fill="#ffd08a" />
+
+  <!-- Stage 2: Budget Router -->
+  <g transform="translate(316, 172)">
+    <rect width="196" height="200" rx="14" fill="#101524" fill-opacity="0.94" stroke="#ffd08a" stroke-opacity="0.45" stroke-width="1.4" />
+    <rect x="16" y="16" width="54" height="22" rx="11" fill="#ffd08a" fill-opacity="0.16" stroke="#ffd08a" stroke-opacity="0.45" />
+    <text x="43" y="31" text-anchor="middle" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600">STEP 2</text>
+    <text x="16" y="64" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700">动态上下文预算器</text>
+    <text x="16" y="88" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">总池 48,000 字按条数均分</text>
+    <text x="16" y="108" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">单条下限保护 ≥ 4,000 字</text>
+    <line x1="16" y1="126" x2="180" y2="126" stroke="#ffffff" stroke-opacity="0.09" />
+    <text x="16" y="150" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">● 未超预算 → 全量无损</text>
+    <text x="16" y="174" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">● 超长会话 → 分层保活</text>
+  </g>
+
+  <!-- Branch Lines 2 -> 3A / 3B -->
+  <path d="M 512 240 C 542 240, 540 165, 574 165" fill="none" stroke="url(#wireMint)" stroke-width="2.2" filter="url(#glow)" />
+  <circle cx="574" cy="165" r="4" fill="#8ef0d8" />
+  <path d="M 512 308 C 542 308, 540 375, 574 375" fill="none" stroke="url(#wireGold)" stroke-width="2.2" filter="url(#glow)" />
+  <circle cx="574" cy="375" r="4" fill="#ffd08a" />
+
+  <!-- Stage 3A: Lossless -->
+  <g transform="translate(574, 106)">
+    <rect width="318" height="142" rx="14" fill="#0d1820" fill-opacity="0.94" stroke="#8ef0d8" stroke-opacity="0.52" stroke-width="1.3" />
+    <rect x="16" y="14" width="112" height="22" rx="11" fill="#8ef0d8" fill-opacity="0.16" />
+    <text x="72" y="29" text-anchor="middle" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700">分支 A · 中小对话</text>
+    <text x="16" y="60" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700">100% 全量原文直传</text>
+    <text x="16" y="84" fill="#cbeee4" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">第 1 轮 → 第 2 轮 → ... → 最新轮全部保留</text>
+    <rect x="16" y="98" width="286" height="28" rx="7" fill="#13252d" />
+    <text x="159" y="116" text-anchor="middle" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">零摘要损毁 · 早期细节一字不丢</text>
+  </g>
+
+  <!-- Stage 3B: Tiered Preservation -->
+  <g transform="translate(574, 272)">
+    <rect width="318" height="202" rx="14" fill="#141322" fill-opacity="0.94" stroke="#ffd08a" stroke-opacity="0.52" stroke-width="1.3" />
+    <rect x="16" y="14" width="136" height="22" rx="11" fill="#ffd08a" fill-opacity="0.16" />
+    <text x="84" y="29" text-anchor="middle" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700">分支 B · 数十轮超长对话</text>
+    <text x="16" y="58" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700">三段式分层保活策略</text>
+
+    <rect x="16" y="72" width="286" height="34" rx="7" fill="#1b1a2d" stroke="#c6b8ff" stroke-opacity="0.28" />
+    <text x="26" y="93" fill="#c6b8ff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">① 开篇第 1~2 轮原文</text>
+    <text x="160" y="93" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">保留初始目标与约束</text>
+
+    <rect x="16" y="113" width="286" height="34" rx="7" fill="#1b1a2d" stroke="#ffd08a" stroke-opacity="0.28" />
+    <text x="26" y="134" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">② 中段全轮次目录</text>
+    <text x="160" y="134" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">每轮问/答压缩目录索引</text>
+
+    <rect x="16" y="154" width="286" height="34" rx="7" fill="#1b1a2d" stroke="#8ef0d8" stroke-opacity="0.28" />
+    <text x="26" y="175" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="600">③ 近期多轮完整原文</text>
+    <text x="160" y="175" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">无缝衔接当前进展</text>
+  </g>
+
+  <!-- Connector 3A / 3B -> Stage 4 -->
+  <path d="M 892 175 C 924 175, 922 230, 948 230" fill="none" stroke="url(#wireMint)" stroke-width="2.2" filter="url(#glow)" />
+  <path d="M 892 375 C 924 375, 922 315, 948 315" fill="none" stroke="url(#wireGold)" stroke-width="2.2" filter="url(#glow)" />
+  <circle cx="948" cy="230" r="4" fill="#8ef0d8" />
+  <circle cx="948" cy="315" r="4" fill="#ffd08a" />
+
+  <!-- Stage 4: On-demand AI Tool & Output -->
+  <g transform="translate(948, 128)">
+    <rect width="206" height="304" rx="14" fill="#111626" fill-opacity="0.96" stroke="#c6b8ff" stroke-opacity="0.58" stroke-width="1.4" />
+    <rect x="16" y="16" width="84" height="22" rx="11" fill="#c6b8ff" fill-opacity="0.18" />
+    <text x="58" y="31" text-anchor="middle" fill="#e5deff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700">按需精准回溯</text>
+    <text x="16" y="64" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700">DeepSeek 主动翻阅</text>
+
+    <rect x="16" y="80" width="174" height="84" rx="9" fill="#191f34" stroke="#ffd08a" stroke-opacity="0.38" />
+    <text x="26" y="100" fill="#ffd08a" font-family="'Consolas','Microsoft YaHei',monospace" font-size="11.5" font-weight="700">neural_read_session_turns</text>
+    <text x="26" y="121" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">• 按 startTurn ~ endTurn</text>
+    <text x="26" y="140" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">• 或按关键词 query 搜索</text>
+    <text x="26" y="156" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5">直读早/中段完整代码与表格</text>
+
+    <path d="M 103 168 L 103 196" stroke="#8ef0d8" stroke-width="2" stroke-dasharray="3 3" />
+    <polygon points="98,194 108,194 103,202" fill="#8ef0d8" />
+
+    <rect x="16" y="206" width="174" height="82" rx="9" fill="#102226" stroke="#8ef0d8" stroke-opacity="0.45" />
+    <text x="103" y="231" text-anchor="middle" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700">跨工作区高保真回答</text>
+    <text x="103" y="253" text-anchor="middle" fill="#d3dce9" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">独立写入 Project_串接</text>
+    <text x="103" y="272" text-anchor="middle" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11">长历史不丢设定 · 零污染</text>
+  </g>
+</svg>

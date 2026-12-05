@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06080d" />
+      <stop offset="50%" stop-color="#090e19" />
+      <stop offset="100%" stop-color="#070a12" />
+    </linearGradient>
+    <filter id="glow3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="460" rx="18" fill="url(#bg3)" stroke="#1e2436" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="48" y="48" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="22" font-weight="700">
+    原生 Cordis 零依赖架构 · ReadGuard 只读安全隐私隔离
+  </text>
+  <text x="48" y="74" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif" font-size="13">
+    无需开启外部服务器或额外端口 · 严格只读扫描白名单 · 绝不触碰任何凭据或私钥文件
+  </text>
+
+  <!-- Left Column: Local Sources & Red Security Shield -->
+  <g transform="translate(48, 106)">
+    <rect width="318" height="150" rx="14" fill="#0e1422" stroke="#8ef0d8" stroke-opacity="0.4" stroke-width="1.2" />
+    <text x="18" y="30" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700">✓ 允许只读扫描的安全数据源</text>
+    <text x="18" y="58" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• DeepSeek Harness 本地工作区与会话缓存</text>
+    <text x="18" y="82" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• sessionController / sessionQuery 实时事件</text>
+    <text x="18" y="106" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 插件专属笔记目录（.md / .mdx）</text>
+    <text x="18" y="132" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">严格校验规范化绝对路径，只读不写原数据</text>
+
+    <rect y="168" width="318" height="150" rx="14" fill="#1d1016" stroke="#ff7e7e" stroke-opacity="0.52" stroke-width="1.2" />
+    <text x="18" y="198" fill="#ff9e9e" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700">✕ ReadGuard 强制拦截的敏感文件</text>
+    <text x="18" y="226" fill="#f3c5c5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 密钥/环境变量：.credentials*、.env*、auth.json</text>
+    <text x="18" y="250" fill="#f3c5c5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 证书与私钥：*.key、*.pem、*.p12、id_rsa</text>
+    <text x="18" y="274" fill="#f3c5c5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 浏览器态与数据库：Cookies、Local Storage、roaming</text>
+    <text x="18" y="300" fill="#ff9e9e" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">触发即拒绝并计入审计日志，绝不进模型上下文</text>
+  </g>
+
+  <!-- Connector Left -> Center -->
+  <path d="M 366 180 L 420 230" fill="none" stroke="#8ef0d8" stroke-width="2.2" filter="url(#glow3)" />
+  <circle cx="420" cy="230" r="4" fill="#8ef0d8" />
+  <line x1="366" y1="340" x2="404" y2="305" stroke="#ff7e7e" stroke-width="2" stroke-dasharray="4 4" />
+  <text x="388" y="330" fill="#ff9e9e" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700">✕</text>
+
+  <!-- Center Column: Native DSH Cordis Plugin Core -->
+  <g transform="translate(420, 106)">
+    <rect width="360" height="318" rx="16" fill="#101524" stroke="#c6b8ff" stroke-opacity="0.58" stroke-width="1.5" />
+    <rect x="20" y="18" width="142" height="24" rx="12" fill="#c6b8ff" fill-opacity="0.16" stroke="#c6b8ff" stroke-opacity="0.45" />
+    <text x="91" y="34" text-anchor="middle" fill="#e6dfff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700">DeepSeek Harness 宿主内</text>
+
+    <text x="20" y="70" fill="#eef1f7" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700">dsh-neural-studio 插件核心</text>
+    <text x="20" y="92" fill="#9aa4bd" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">随宿主自动启动 · 零第三方 npm 运行依赖</text>
+
+    <rect x="20" y="108" width="320" height="58" rx="10" fill="#171e32" stroke="#ffd08a" stroke-opacity="0.35" />
+    <text x="32" y="130" fill="#ffd08a" font-family="'Consolas','Microsoft YaHei',monospace" font-size="12.5" font-weight="700">client.js + web-dist/（前端工作台）</text>
+    <text x="32" y="150" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">Three.js 粒子大脑 · 丝绸星云 · Apple 放大 · 实时余额</text>
+
+    <rect x="20" y="176" width="320" height="58" rx="10" fill="#171e32" stroke="#c6b8ff" stroke-opacity="0.35" />
+    <text x="32" y="198" fill="#c6b8ff" font-family="'Consolas','Microsoft YaHei',monospace" font-size="12.5" font-weight="700">index.js + lib/engine.js（引擎与接口）</text>
+    <text x="32" y="218" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">/neural-studio 路由 · 5 个 AI 工具 · /neural 命令 · 三层记忆</text>
+
+    <rect x="20" y="244" width="320" height="56" rx="10" fill="#13222b" stroke="#8ef0d8" stroke-opacity="0.35" />
+    <text x="32" y="266" fill="#8ef0d8" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">Cordis 原生入口无缝挂载</text>
+    <text x="32" y="286" fill="#cbd3e6" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">左侧栏图标 · 会话顶栏标签 · 输入框徽章三处联动</text>
+  </g>
+
+  <!-- Connector Center -> Right -->
+  <path d="M 780 185 C 806 185, 810 185, 834 185" fill="none" stroke="#ffd08a" stroke-width="2.2" filter="url(#glow3)" />
+  <circle cx="834" cy="185" r="4" fill="#ffd08a" />
+  <path d="M 780 335 C 806 335, 810 335, 834 335" fill="none" stroke="#9fd0ff" stroke-width="2.2" filter="url(#glow3)" />
+  <circle cx="834" cy="335" r="4" fill="#9fd0ff" />
+
+  <!-- Right Column: Clean Isolated Outputs -->
+  <g transform="translate(834, 106)">
+    <rect width="318" height="150" rx="14" fill="#151422" stroke="#ffd08a" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="18" y="30" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700">专属融合区 · Project_串接</text>
+    <text x="18" y="58" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 所有新建融合会话统一归档至此工作区</text>
+    <text x="18" y="82" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 多链路分别创建独立 session，互不覆盖</text>
+    <text x="18" y="106" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• 支持「主界面 ↗」同步在 DSH 主窗查看</text>
+    <text x="18" y="132" fill="#ffd08a" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">绝不向原始业务工作区的旧对话写入脏消息</text>
+
+    <rect y="168" width="318" height="150" rx="14" fill="#0f1626" stroke="#9fd0ff" stroke-opacity="0.42" stroke-width="1.2" />
+    <text x="18" y="198" fill="#9fd0ff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700">可控制安装 / 无痕卸载 / 笔记持久化</text>
+    <text x="18" y="226" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• install.ps1：安装前自动备份各 profile 配置</text>
+    <text x="18" y="250" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• uninstall.ps1：一键卸载不留残留绑定</text>
+    <text x="18" y="274" fill="#d8e0ef" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12">• neural_create_note 笔记留在 DshRoot\neural-studio</text>
+    <text x="18" y="300" fill="#9fd0ff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">MIT 开源协议 · 包含完整测试与源码重构脚本</text>
+  </g>
+</svg>

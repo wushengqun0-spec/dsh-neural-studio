@@ -15,6 +15,21 @@
 ![跨工作区拖线与苹果动效](./docs/drag-wire.png)
 -->
 
+<p align="center">
+  <img src="./docs/images/hero-banner.jpg" alt="神经串接 · Neural Bridge 3D 神经宇宙概念主图" width="100%" />
+</p>
+
+---
+
+## 实机界面展示（上传你的实机截图后自动呈现）
+
+> 可将你的实机截图放入 `docs/screenshots/` 目录并命名为 `overview.png` 与 `drag-wire.png`，随后取消下方图片注释即可在 GitHub 首页展示实机效果：
+>
+> ```markdown
+> ![总览画布实机效果](./docs/screenshots/overview.png)
+> ![跨工作区拖线与苹果 Dock 动效实机效果](./docs/screenshots/drag-wire.png)
+> ```
+
 ---
 
 ## 为什么做「神经串接」？（痛点对比）
@@ -36,6 +51,10 @@
 
 ## 视觉与交互亮点
 
+<p align="center">
+  <img src="./docs/images/neural-visual-showcase.jpg" alt="粒子大脑、丝绸星云流与多谐波神经光束可视化" width="100%" />
+</p>
+
 1. **Three.js + WebGL 3D 粒子大脑与星云宇宙**
    - **8 颗 3D 神经粒子大脑**围绕中心金色脉冲核心排布（当工作区超过 8 个时，第 8 个自动收纳为可展开的 `其他工作区`）。
    - **三股丝绸星云流 + 1,350 颗锐利前景星辰**：独立分层渲染景深星点与右侧流动星云带，支持**全局平滑视差跟随鼠标移动**。
@@ -50,6 +69,10 @@
 
 ## 核心功能特性
 
+<p align="center">
+  <img src="./docs/images/multi-chain-workflow.svg" alt="跨工作区神经串接四步协同与多链路隔离机制" width="100%" />
+</p>
+
 ### 1. 多组独立链路 · 点哪组跟哪组聊
 - 在画布上同时串起几组不同话题时（例如 A⇄B 聊后端架构，C⇄D 聊 UI 动效），系统会自动识别独立连通链路（`链路 1`、`链路 2`…）；即使交叉合并在同一张网内，也可通过顶栏单条 **`连线 1` / `连线 2` / `全部融合`** 随时切换或单独断开某条线。
 - **任意变更即开启全新会话窗口**：每当你新连一组对话、增减会话或切换链路时，右侧与底部会自动切换到对应组合的独立新窗口，绝不把上一组聊过的无关历史带进新窗口。
@@ -57,14 +80,9 @@
 ### 2. 三层全量记忆架构（告别「只记得最后 4 轮」）
 过去只传最后几轮的方案一旦遇到二三十轮的老对话，早期设定就会丢失。**神经串接**后端内建完整三层记忆管线：
 
-```mermaid
-flowchart LR
-    S["被串接的历史会话 (1..N 轮)"] --> E["index.js 读取完整事件流<br/>maxMessages=2000 · 不限轮数"]
-    E --> B{"engine.js 动态预算检查<br/>总预算 48,000 字均分"}
-    B -- "未超预算" --> L["全量无损注入<br/>第 1 轮 ~ 第 N 轮全部原文"]
-    B -- "超长会话" --> T["分层保活保留<br/>首轮原文 + 中段全轮次目录 + 近期完整原文"]
-    T -. "模型按需精查某轮细节" .-> Tool["AI 工具: neural_read_session_turns<br/>按轮次范围 / 关键词翻阅原话"]
-```
+<p align="center">
+  <img src="./docs/images/three-layer-memory.svg" alt="三层全量记忆架构示意图" width="100%" />
+</p>
 
 - **中小对话**：从第 1 轮到最后一轮 **100% 全文直传**；
 - **超长对话**：保留开篇第 1～2 轮设定 + 中段每一轮的逐轮索引目录 + 近期完整对话，同时在提示词中告知 DeepSeek 可随时调用 `neural_read_session_turns` 翻阅早期代码或细节原话。
@@ -74,6 +92,11 @@ flowchart LR
 - 续聊历史会话时，系统与画布当前连线**完全隔离**，不会误把新连线混入老会话；同时提供 **`恢复连线`**（把老会话关联的连线重新画回画布）与 **`返回当前链路`** 按钮。
 
 ### 4. 零外部依赖原生挂载 + `ReadGuard` 安全隔离
+
+<p align="center">
+  <img src="./docs/images/readguard-architecture.svg" alt="原生 Cordis 零依赖架构与 ReadGuard 只读安全隔离图" width="100%" />
+</p>
+
 - 完全打包在 `dsh-neural-studio` 中随 DeepSeek Harness 宿主一同启动，无需额外部署或手动开端口。
 - 扫描本地会话严格通过 `ReadGuard` 路径白名单与后缀黑名单校验，**仅允许只读安全范围**，坚决屏蔽 `.credentials*`、`.env*`、`.key`/`.pem`、`Cookies`、数据库与插件自目录；所有交互审计与新建笔记仅落盘在可控数据目录中。
 
@@ -88,6 +111,8 @@ dsh-neural-studio/                  # 仓库根目录
 ├── README.md                       # 本说明文档
 ├── LICENSE                         # MIT 开源协议
 ├── .gitignore
+├── docs/
+│   └── images/                     # README 主图与架构原理图（5 张）
 ├── dsh-neural-studio/              # 【直接可用】DeepSeek Harness 原生 Cordis 插件包
 │   ├── index.js                    # 宿主入口：挂载 /neural-studio 路由、5 个 AI 工具、Skill、斜杠命令
 │   ├── client.js                   # 编译后的宿主客户端挂载脚本（含全套 Three.js / UI / CSS）
