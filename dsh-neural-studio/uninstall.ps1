@@ -8,7 +8,6 @@ param(
         if ($env:DSH_HOME -and (Test-Path -LiteralPath $env:DSH_HOME)) { $env:DSH_HOME }
         elseif (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.dsh')) { Join-Path $env:USERPROFILE '.dsh' }
         elseif ($env:LOCALAPPDATA -and (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'DeepSeekHarness\dsh'))) { Join-Path $env:LOCALAPPDATA 'DeepSeekHarness\dsh' }
-        elseif (Test-Path -LiteralPath 'D:\Programs\DeepseekHarnessData\dsh') { 'D:\Programs\DeepseekHarnessData\dsh' }
         else { Join-Path $env:USERPROFILE '.dsh' }
     )
 )

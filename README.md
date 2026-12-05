@@ -105,7 +105,8 @@ dsh-neural-studio/                  # 仓库根目录
 │   ├── client.js                   # 编译后的宿主客户端挂载脚本（含全套 Three.js / UI / CSS）
 │   ├── cordis.patch.yml            # Cordis Bundle 声明
 │   ├── package.json                # 插件元数据与依赖声明
-│   ├── install.ps1                 # Windows 一键安装脚本（自动备份 profile 并建立 Junction）
+│   ├── install.ps1                 # Windows 一键安装脚本（自动备份 profile 并注册插件）
+│   ├── install.mjs                 # Windows / macOS / Linux 安装与卸载（Node.js）
 │   ├── uninstall.ps1               # Windows 一键无痕卸载脚本（保留自建笔记）
 │   ├── lib/
 │   │   └── engine.js               # 零依赖 ESM 引擎：图谱聚合、ReadGuard 安全守卫、三层记忆构建器
@@ -139,8 +140,8 @@ dsh-neural-studio/                  # 仓库根目录
 ## 环境要求
 
 - **DeepSeek Harness**（`@deepseek-ai/dsh` `0.2.x`）
-- **Node.js** `>= 22`
-- **系统**：Windows 10 / 11（PowerShell 5.1+；Linux/macOS 可参考 `install.ps1` 手动链接 `plugins/dsh-neural-studio` 到对应 profile）
+- **Node.js** `>= 22`；使用跨平台安装器时，终端中的 `node` 命令也需满足此版本要求。
+- **系统**：Windows 10 / 11、macOS、Linux，均需先有可正常运行的兼容版 DeepSeek Harness。Windows PowerShell 安装方式要求 PowerShell 5.1+；macOS / Linux 使用下方 Node.js 安装方式。
 
 ---
 
@@ -150,21 +151,23 @@ dsh-neural-studio/                  # 仓库根目录
 
 把下面这段话复制给支持访问本地文件、执行命令的 AI Agent，它就可以按步骤帮你下载和安装。也可以将下载好的插件 ZIP 一起交给它。
 
+普通安装会自动定位已有的 Harness 数据目录，无需移动缓存或手动创建链接。只有使用自定义数据目录时，才需要额外指定路径。
+
 ```text
-请帮我在 Windows 上安装「神经串接 · Neural Bridge」DeepSeek Harness 插件。
+请根据我当前的操作系统（Windows、macOS 或 Linux），安装「神经串接 · Neural Bridge」DeepSeek Harness 插件。
 仓库：https://github.com/wushengqun0-spec/dsh-neural-studio
-发布页：https://github.com/wushengqun0-spec/dsh-neural-studio/releases/latest
+当前源码包：https://github.com/wushengqun0-spec/dsh-neural-studio/archive/refs/heads/main.zip
 
 1. 先阅读仓库安装说明，确认本机已安装兼容的 DeepSeek Harness 0.2.x，宿主 Node.js 版本不低于 22。
-2. 使用我提供的插件 ZIP，或从发布页下载安装包并解压。定位包含 package.json、index.js、client.js、lib、skills、web-dist 和 install.ps1 的插件运行包目录，无需 npm install 或重新构建前端。
-3. 优先检查 DSH_HOME、%USERPROFILE%\.dsh、%LOCALAPPDATA%\DeepSeekHarness\dsh，确认实际数据目录及 profiles。找不到时再向我询问路径，不要全盘扫描。
-4. 阅读运行包内的 install.ps1，然后执行：
-   powershell -ExecutionPolicy Bypass -File "<插件运行包目录>\install.ps1" -DshRoot "<实际DSH数据目录>"
-   请用实际绝对路径替换占位符，并保留脚本提供的 profile 备份；保留已有会话、凭据和自建笔记。
-5. 检查安装后的插件关键文件、profile 中的依赖注册与目录联接，向我报告安装位置、备份位置和检查结果。完成后提醒我完全退出并重新启动 DeepSeek Harness，在左侧栏打开「神经串接」验证界面。
+2. 使用我提供的插件包，或下载当前源码包并解压，定位内层 dsh-neural-studio 运行包目录。确认其中包含 package.json、index.js、client.js、lib、skills、web-dist 和 install.mjs；无需 npm install 或重新构建前端。旧包没有 install.mjs 时，改用当前源码包。
+3. 优先检查 DSH_HOME：Windows 再检查 %USERPROFILE%\.dsh、%LOCALAPPDATA%\DeepSeekHarness\dsh；macOS / Linux 再检查 ~/.dsh。确认实际数据目录及 profiles，找不到时再向我询问路径，不要全盘扫描。
+4. 阅读 install.mjs，在终端确认 node --version 不低于 22，然后执行：
+   node "<插件运行包目录>/install.mjs"
+   将运行包目录替换为实际绝对路径。默认数据目录由安装器定位；仅使用自定义目录时，追加 --dsh-root "<实际DSH数据目录>"。保留生成的 profile 和旧插件备份，以及已有会话、凭据和自建笔记。无需迁移缓存目录，插件注册由安装器自动完成。
+5. 检查安装后的插件关键文件与 profile 注册状态，向我报告安装位置、备份位置和检查结果。完成后提醒我完全退出并重新启动 DeepSeek Harness，在左侧栏打开「神经串接」验证界面。
 ```
 
-### 方式二：下载后手动安装
+### 方式二：Windows 手动安装（PowerShell）
 
 克隆或下载本仓库的 Release 压缩包后，在 PowerShell 中运行安装脚本：
 
@@ -173,7 +176,7 @@ dsh-neural-studio/                  # 仓库根目录
 powershell -ExecutionPolicy Bypass -File ".\dsh-neural-studio\install.ps1"
 ```
 
-如果你的 DeepSeek Harness 数据目录在自定义位置（例如 `D:\Programs\DeepseekHarnessData\dsh`），可显式指定 `-DshRoot`：
+默认位置的用户直接使用上面的命令即可。只有将 DeepSeek Harness 数据目录设在自定义位置时，才需额外指定 `-DshRoot`：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\dsh-neural-studio\install.ps1" -DshRoot "你的DSH数据根目录"
@@ -182,17 +185,55 @@ powershell -ExecutionPolicy Bypass -File ".\dsh-neural-studio\install.ps1" -DshR
 > 安装脚本会自动：
 > 1. 校验插件包关键文件完整性；
 > 2. 复制插件到 `<DshRoot>\plugins\dsh-neural-studio`；
-> 3. 为 `<DshRoot>\profiles\*` 下每个 profile **自动创建带时间戳的 `package.json.bak-neural-*` 备份**，随后创建目录联接（Junction）并注册 `dsh-neural-studio`。
+> 3. 为 `<DshRoot>\profiles\*` 下每个 profile **自动创建带时间戳的 `package.json.bak-neural-*` 备份**，随后自动注册 `dsh-neural-studio`。
 
 安装完成后，**请完全退出并重新启动 DeepSeek Harness**，即可在左侧栏、会话顶栏与输入栏上方看到 **「神经串接」** 入口。
 
-### 一键无痕卸载
+### 方式三：macOS / Linux 手动安装（Node.js）
+
+在 macOS 的「终端」或 Linux 终端中操作。请先确认 `node --version` 为 22 或更高版本，并已运行过 DeepSeek Harness、生成了实际数据目录和 profile。
+
+下载[当前仓库源码 ZIP](https://github.com/wushengqun0-spec/dsh-neural-studio/archive/refs/heads/main.zip)并解压，进入解压后的仓库根目录，也可以使用 Git：
+
+```bash
+git clone https://github.com/wushengqun0-spec/dsh-neural-studio.git
+cd dsh-neural-studio
+
+# 自动使用 DSH_HOME；未设置时使用 ~/.dsh
+node ./dsh-neural-studio/install.mjs
+```
+
+如果数据目录在自定义位置，改为显式指定实际绝对路径：
+
+```bash
+node ./dsh-neural-studio/install.mjs --dsh-root "/实际的/DSH数据目录"
+```
+
+`install.mjs` 会校验运行包和 profiles、备份配置，将插件复制到 `<DshRoot>/plugins/dsh-neural-studio`，并自动完成各 profile 的插件注册。更新安装时会保留旧插件备份；已有会话与笔记保持不变。安装完成后，完全退出并重新启动 DeepSeek Harness，在左侧栏打开「神经串接」。
+
+> macOS / Linux 请使用当前仓库源码包；早期 `v1.0.0` Release 附件尚未包含新增的 `install.mjs`。源码包已包含编译好的前端，无需自行构建。此安装器也支持 Windows。
+
+### 卸载
+
+**Windows（PowerShell 安装方式）**：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "<DshRoot>\plugins\dsh-neural-studio\uninstall.ps1"
 ```
 
 卸载会移除各 profile 注册与插件本体，你在 `<DshRoot>\neural-studio` 下沉淀的自建笔记会安全保留，不会被误删。
+
+**macOS / Linux（Node.js 安装方式）**：
+
+```bash
+# 适用于 DSH_HOME 或默认 ~/.dsh 数据目录
+node "${DSH_HOME:-$HOME/.dsh}/plugins/dsh-neural-studio/install.mjs" --uninstall
+
+# 自定义数据目录时，用实际绝对路径替换下面两处占位路径
+node "/实际的/DSH数据目录/plugins/dsh-neural-studio/install.mjs" --dsh-root "/实际的/DSH数据目录" --uninstall
+```
+
+Node.js 卸载方式会备份 profile 配置、移除插件注册，并将插件目录移至同级的 `.dsh-neural-studio-uninstalled-*` 备份目录；`<DshRoot>/neural-studio` 中的自建笔记保留。完成后重启 DeepSeek Harness。Windows 使用 `install.mjs` 安装的用户也可运行同一命令，按 Windows 语法填写实际路径。
 
 ---
 
@@ -246,7 +287,7 @@ npm run typecheck
 npm run build:dsh
 npm test
 
-# 2. 运行插件语法检查与完整单元测试（4/4 用例）
+# 2. 运行插件语法检查、集成测试与安装器回归测试
 cd ../dsh-neural-studio
 npm run check
 npm test

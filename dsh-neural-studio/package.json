@@ -17,12 +17,13 @@
     "web-dist/",
     "cordis.patch.yml",
     "install.ps1",
+    "install.mjs",
     "uninstall.ps1",
     "README.md"
   ],
   "scripts": {
-    "check": "node --check index.js && node --check client.js && node --check lib/engine.js",
-    "test": "node test/plugin.test.mjs"
+    "check": "node --check index.js && node --check client.js && node --check lib/engine.js && node --check install.mjs",
+    "test": "node --test test/plugin.test.mjs test/installer.test.mjs"
   },
   "dsh": {
     "id": "dsh-neural-studio",

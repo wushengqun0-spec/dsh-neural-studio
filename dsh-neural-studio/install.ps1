@@ -8,7 +8,6 @@ param(
         if ($env:DSH_HOME -and (Test-Path -LiteralPath $env:DSH_HOME)) { $env:DSH_HOME }
         elseif (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.dsh')) { Join-Path $env:USERPROFILE '.dsh' }
         elseif ($env:LOCALAPPDATA -and (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'DeepSeekHarness\dsh'))) { Join-Path $env:LOCALAPPDATA 'DeepSeekHarness\dsh' }
-        elseif (Test-Path -LiteralPath 'D:\Programs\DeepseekHarnessData\dsh') { 'D:\Programs\DeepseekHarnessData\dsh' }
         else { Join-Path $env:USERPROFILE '.dsh' }
     )
 )
@@ -49,7 +48,7 @@ New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
 New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
 try {
-    foreach ($item in @('package.json', 'index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'install.ps1', 'uninstall.ps1')) {
+    foreach ($item in @('package.json', 'index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'install.mjs', 'install.ps1', 'uninstall.ps1')) {
         $srcItem = Join-Path $srcDir $item
         if (Test-Path -LiteralPath $srcItem) {
             Copy-Item -LiteralPath $srcItem -Destination (Join-Path $stageDir $item) -Force
